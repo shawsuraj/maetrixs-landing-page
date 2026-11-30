@@ -125,7 +125,7 @@ const Index = () => (
       <section id="how" className="mx-section" aria-labelledby="how-title">
         <div className="mx-wrap">
           <h2 id="how-title" className="mx-h2">
-            Three steps. Ten seconds on your phone.
+            Three steps. Five seconds on your phone.
           </h2>
           <ol className="mx-steps" style={{ listStyle: 'none', padding: 0 }}>
             <li className="mx-step">
