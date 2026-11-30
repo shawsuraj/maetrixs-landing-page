@@ -9,8 +9,8 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Dark mode Material Design system for MaetriXs */
-    --background: 220 13% 9%;
-    --foreground: 210 20% 98%;
+    --background: 216 27% 96%;
+    --foreground: 222 31% 15%;
 
     --card: 220 13% 11%;
     --card-foreground: 210 20% 98%;

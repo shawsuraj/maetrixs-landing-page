@@ -1,27 +1,17 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from 'react-router-dom';
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+const NotFound = () => (
+  <div className="mx" style={{ display: 'grid', placeItems: 'center', padding: 24 }}>
+    <div style={{ maxWidth: 440 }}>
+      <h1 className="mx-h2">This page does not exist.</h1>
+      <p className="mx-body">The link may be old, or the address may have a typo.</p>
+      <div className="mx-actions">
+        <Link to="/" className="mx-btn mx-btn--solid">
+          Go to the home page
+        </Link>
       </div>
     </div>
-  );
-};
+  </div>
+);
 
 export default NotFound;
