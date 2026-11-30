@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { Footer, Join, Nav, scrollToId } from '@/site/Chrome';
 import { HorizonRings } from '@/site/Rings';
 import { modes } from '@/site/content';
+import { CircleSim, LiveMap } from '@/site/Interactive';
+import { Crowd, Night } from '@/site/Living';
 
 const streaks = [
   { name: 'Sam', weeks: 12, risk: false },
@@ -27,22 +29,6 @@ const scale = [
   { hours: 200, label: '200 h', name: 'Close friend' },
 ];
 
-/* A stylised neighbourhood, not a real map. Friends are dots, you pulse in the middle. */
-const MapMock = () => (
-  <svg viewBox="0 0 360 260" className="mx-map" aria-hidden="true" focusable="false">
-    <path d="M0 70 C 80 60, 140 110, 220 96 S 330 60, 360 80" className="mx-map__street" />
-    <path d="M0 180 C 90 170, 170 210, 260 190 S 340 160, 360 170" className="mx-map__street" />
-    <path d="M110 0 C 120 80, 90 160, 130 260" className="mx-map__street" />
-    <path d="M250 0 C 240 90, 280 170, 250 260" className="mx-map__street" />
-    <path d="M30 120 h70 v40 h-70z" className="mx-map__park" />
-    <circle cx="190" cy="140" r="46" className="mx-map__pulse" />
-    <circle cx="190" cy="140" r="9" className="mx-map__me" />
-    <circle cx="80" cy="60" r="6" className="mx-map__friend" />
-    <circle cx="300" cy="120" r="6" className="mx-map__friend" />
-    <circle cx="160" cy="220" r="6" className="mx-map__friend" />
-    <rect x="270" y="196" width="18" height="18" rx="5" className="mx-map__venue" />
-  </svg>
-);
 
 const Index = () => (
   <div className="mx">
@@ -51,6 +37,7 @@ const Index = () => (
     <main>
       {/* Hero */}
       <header className="mx-hero">
+        <Crowd />
         <div className="mx-wrap" style={{ width: '100%' }}>
           <div className="mx-hero__copy">
             <h1 className="mx-display">Go out. Tap phones. Keep the streak.</h1>
@@ -110,6 +97,13 @@ const Index = () => (
             Every coffee, class and night out earns XP. Miss a week with your best friend and the streak breaks.
             Your flat is watching the league.
           </p>
+          <ul className="mx-key" aria-label="What the colours mean in Maetrixs">
+            <li style={{ ['--k' as string]: 'var(--mx-rose)' }}><i aria-hidden="true" />People you meet</li>
+            <li style={{ ['--k' as string]: 'var(--mx-ember)' }}><i aria-hidden="true" />Streaks</li>
+            <li style={{ ['--k' as string]: 'var(--mx-mint)' }}><i aria-hidden="true" />Out now</li>
+            <li style={{ ['--k' as string]: 'var(--mx-violet)' }}><i aria-hidden="true" />Close friends</li>
+            <li style={{ ['--k' as string]: 'var(--mx-sun)' }}><i aria-hidden="true" />Rewards</li>
+          </ul>
 
           <div className="mx-showcase">
             <article className="mx-panel mx-glass mx-panel--wide">
@@ -121,15 +115,14 @@ const Index = () => (
                 </p>
               </div>
               <div className="mx-panel__visual">
-                <MapMock />
-                <span className="mx-pill mx-glass">Sam is out near Soho. Join?</span>
+                <LiveMap />
               </div>
             </article>
 
             <article className="mx-panel mx-glass">
               <h3 className="mx-h3">Streaks</h3>
               <p className="mx-body">A streak with every friend you meet in person. Weeks in a row. Do not let it break.</p>
-              <div className="mx-big">
+              <div className="mx-big mx-big--ember">
                 12<span>weeks with Sam</span>
               </div>
             </article>
@@ -162,7 +155,7 @@ const Index = () => (
             <article className="mx-panel mx-glass">
               <h3 className="mx-h3">Tap phones</h3>
               <p className="mx-body">Met someone? Tap phones and you both keep the moment. Or log it yourself.</p>
-              <div className="mx-big">
+              <div className="mx-big mx-big--rose">
                 5<span>seconds to log</span>
               </div>
             </article>
@@ -186,6 +179,24 @@ const Index = () => (
                 one drops every December.
               </p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <Night />
+
+      {/* Social graph */}
+      <section id="circle" className="mx-section mx-section--tight" aria-labelledby="circle-title">
+        <div className="mx-wrap">
+          <h2 id="circle-title" className="mx-h2">
+            Your circle, in colour.
+          </h2>
+          <p className="mx-lead">
+            Every friendship has a colour. Rose when you meet, blue when you keep coming back, violet when they are
+            your people. Play a term and watch it happen. Lines get thicker with every hour.
+          </p>
+          <div className="mx-graph-wrap mx-glass">
+            <CircleSim />
           </div>
         </div>
       </section>
