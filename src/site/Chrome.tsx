@@ -34,11 +34,11 @@ export const Nav = () => {
           <button type="button" className="mx-nav__link" onClick={() => go('how')}>
             How it works
           </button>
-          <button type="button" className="mx-nav__link" onClick={() => go('principles')}>
-            Principles
+          <button type="button" className="mx-nav__link" onClick={() => go('rewards')}>
+            Rewards
           </button>
           <button type="button" className="mx-btn mx-btn--solid" onClick={() => scrollToId('join')}>
-            Join the waitlist
+            Get early access
           </button>
         </div>
       </div>
@@ -53,17 +53,17 @@ export const Join = () => (
       <div className="mx-join mx-glass">
         <div>
           <h2 id="join-title" className="mx-h2">
-            Be one of the first to try it.
+            Be first in your uni.
           </h2>
           <p className="mx-body">
-            We are building Maetrixs now and testing with students in London first. Email us and we will
-            write when there is something to try.
+            Maetrixs opens to London students first. Email us your uni and you are on the list. Early members
+            get the Founding badge and start season one ahead.
           </p>
         </div>
         <div>
           <div className="mx-actions">
             <a className="mx-btn mx-btn--solid" href={JOIN_MAILTO}>
-              Email to join the waitlist
+              Email to get early access
             </a>
           </div>
           <p className="mx-small mx-join__note">
