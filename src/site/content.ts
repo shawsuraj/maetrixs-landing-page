@@ -23,14 +23,14 @@ export const CONTACT_EMAIL = 'shaw@maetrixs.com';
 
 export const JOIN_MAILTO =
   `mailto:${CONTACT_EMAIL}` +
-  `?subject=${encodeURIComponent('Add me to the Maetrixs waitlist')}` +
-  `&body=${encodeURIComponent('Hi, please add me to the Maetrixs waitlist.\n\nI am a: (student / professional / other)\nCity:\n')}`;
+  `?subject=${encodeURIComponent('Maetrixs early access')}` +
+  `&body=${encodeURIComponent('Hi, I want early access to Maetrixs.\n\nMy uni (or job):\nCity:\n')}`;
 
 export const modes: Mode[] = [
   {
     slug: 'students',
     name: 'Students',
-    summary: 'Turn the faces from freshers week into friends you still see in spring.',
+    summary: 'Streaks with your flatmates, leagues for your society, your uni on the board.',
     status: 'Testing in London now',
     now: true,
     title: 'Turn freshers week into friendships.',
@@ -43,16 +43,16 @@ export const modes: Mode[] = [
     ],
     points: [
       {
-        title: 'Remember who you met',
-        body: 'A first name and one line of context, so the person from the society social is not lost by Wednesday.',
+        title: 'Streaks with your people',
+        body: 'Every friend you meet in person gets a streak. Keep it going all term.',
       },
       {
-        title: 'See them again',
-        body: 'A gentle nudge when someone you liked is drifting, and the next coffee is one tap away.',
+        title: 'Leagues for your flat and society',
+        body: 'A new table every Monday. Your uni competes with the rest of London.',
       },
       {
-        title: 'Watch it build',
-        body: 'By the end of term you can see which friendships grew, hour by hour.',
+        title: 'Perks on campus',
+        body: 'Partner caf\u00e9s and nights reward you for meeting people. Free coffee is a start.',
       },
     ],
   },
@@ -163,8 +163,8 @@ export const modes: Mode[] = [
         body: 'A nudge before a good working relationship goes quiet.',
       },
       {
-        title: 'Private by default',
-        body: 'Your circle is yours. Nothing is published about who you know.',
+        title: 'Your circle in one place',
+        body: 'Collaborators, mentors and supporters, with the time you spend with each.',
       },
     ],
   },

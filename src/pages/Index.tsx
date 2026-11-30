@@ -1,9 +1,24 @@
 import { Link } from 'react-router-dom';
 import { Footer, Join, Nav, scrollToId } from '@/site/Chrome';
-import { HorizonRings, MiniRing, ringColor } from '@/site/Rings';
+import { HorizonRings } from '@/site/Rings';
 import { modes } from '@/site/content';
 
-const HOURS_MAX = 220;
+const streaks = [
+  { name: 'Sam', weeks: 12, risk: false },
+  { name: 'Priya', weeks: 7, risk: true },
+  { name: 'Jonah', weeks: 3, risk: false },
+];
+
+const unis = [
+  'University of Westminster',
+  'UCL',
+  "King's College London",
+  'LSE',
+  'Imperial College London',
+  'Queen Mary',
+  'Brunel University London',
+  'City St George’s',
+];
 
 const scale = [
   { hours: 0, label: '0 h', name: 'You meet' },
@@ -12,38 +27,22 @@ const scale = [
   { hours: 200, label: '200 h', name: 'Close friend' },
 ];
 
-const week = [
-  { ring: 'new' as const, name: 'New', value: '2 people' },
-  { ring: 'again' as const, name: 'Again', value: '4 times' },
-  { ring: 'deep' as const, name: 'Deep', value: '3 h 20 min' },
-];
-
-const principles = [
-  {
-    title: 'Private by default',
-    body: 'Your log is yours. Nobody sees any of it unless you choose to share a moment.',
-  },
-  {
-    title: 'Both people say yes',
-    body: 'A moment is shared only when both of you confirm it. Nobody is tracked without knowing.',
-  },
-  {
-    title: 'Kind to people who are not on it',
-    body: 'For someone without the app, you keep a first name and a note. No photos, no numbers, no location.',
-  },
-  {
-    title: 'No rankings',
-    body: 'Nobody is scored against anyone else. There is no leaderboard of friends.',
-  },
-  {
-    title: 'No ads, no selling data',
-    body: 'What you log is never sold and never used to show you ads.',
-  },
-  {
-    title: 'Two minutes a day, at most',
-    body: 'No feed and no endless scroll. Log it, close it, go back to your people.',
-  },
-];
+/* A stylised neighbourhood, not a real map. Friends are dots, you pulse in the middle. */
+const MapMock = () => (
+  <svg viewBox="0 0 360 260" className="mx-map" aria-hidden="true" focusable="false">
+    <path d="M0 70 C 80 60, 140 110, 220 96 S 330 60, 360 80" className="mx-map__street" />
+    <path d="M0 180 C 90 170, 170 210, 260 190 S 340 160, 360 170" className="mx-map__street" />
+    <path d="M110 0 C 120 80, 90 160, 130 260" className="mx-map__street" />
+    <path d="M250 0 C 240 90, 280 170, 250 260" className="mx-map__street" />
+    <path d="M30 120 h70 v40 h-70z" className="mx-map__park" />
+    <circle cx="190" cy="140" r="46" className="mx-map__pulse" />
+    <circle cx="190" cy="140" r="9" className="mx-map__me" />
+    <circle cx="80" cy="60" r="6" className="mx-map__friend" />
+    <circle cx="300" cy="120" r="6" className="mx-map__friend" />
+    <circle cx="160" cy="220" r="6" className="mx-map__friend" />
+    <rect x="270" y="196" width="18" height="18" rx="5" className="mx-map__venue" />
+  </svg>
+);
 
 const Index = () => (
   <div className="mx">
@@ -54,19 +53,22 @@ const Index = () => (
       <header className="mx-hero">
         <div className="mx-wrap" style={{ width: '100%' }}>
           <div className="mx-hero__copy">
-            <h1 className="mx-display">Friendship is built in hours.</h1>
+            <h1 className="mx-display">Go out. Tap phones. Keep the streak.</h1>
             <p className="mx-lead">
-              Fitbit counts your steps. Maetrixs counts the time you spend with the people who matter, and
-              helps you see them again.
+              Maetrixs is the social fitness tracker. Streaks with your friends, a live map of who is out, and
+              leagues for your uni. Every point earned in real life.
             </p>
             <div className="mx-actions">
               <button type="button" className="mx-btn mx-btn--solid" onClick={() => scrollToId('join')}>
-                Join the waitlist
+                Get early access
               </button>
-              <button type="button" className="mx-btn mx-btn--glass" onClick={() => scrollToId('how')}>
-                How it works
+              <button type="button" className="mx-btn mx-btn--glass" onClick={() => scrollToId('uni')}>
+                Put your uni on the board
               </button>
             </div>
+            <p className="mx-small" style={{ marginTop: 20 }}>
+              Launching in London. Early members get the Founding badge.
+            </p>
           </div>
         </div>
 
@@ -75,52 +77,173 @@ const Index = () => (
             <HorizonRings />
           </div>
           <div className="mx-horizon" />
-          <div className="mx-week mx-glass" role="img" aria-label="Example of a week in Maetrixs: 2 new people, 4 repeat meets, 3 hours 20 minutes of deep time">
-            <p className="mx-week__title">This week</p>
-            {week.map((w) => (
-              <div className="mx-week__row" key={w.ring}>
-                <span className="mx-week__dot" style={{ color: ringColor[w.ring] }} />
-                <span>{w.name}</span>
-                <span className="mx-week__value">{w.value}</span>
+          <div className="mx-toast mx-glass" aria-hidden="true">
+            <span className="mx-toast__burst" />
+            <span>
+              <strong>You and Amara tapped phones</strong>
+              <span className="mx-toast__sub">Streak saved. +40 XP</span>
+            </span>
+          </div>
+          <div className="mx-week mx-glass" role="img" aria-label="Example: friend streaks with Sam, Priya and Jonah">
+            <p className="mx-week__title">Your streaks</p>
+            {streaks.map((s) => (
+              <div className="mx-week__row" key={s.name}>
+                <span className="mx-flame" aria-hidden="true" />
+                <span>
+                  {s.name}
+                  {s.risk && <span className="mx-tag">ends tonight</span>}
+                </span>
+                <span className="mx-week__value">{s.weeks} weeks</span>
               </div>
             ))}
           </div>
         </div>
       </header>
 
-      {/* The hours */}
-      <section id="hours" className="mx-section" aria-labelledby="hours-title">
+      {/* Features as product moments */}
+      <section id="how" className="mx-section" aria-labelledby="features-title">
         <div className="mx-wrap">
-          <h2 id="hours-title" className="mx-h2">
-            About 50 hours turns someone you met into a friend.
+          <h2 id="features-title" className="mx-h2">
+            Your social life, but it finally counts.
           </h2>
           <p className="mx-lead">
-            Not likes, not follows. Time together, again and again. Maetrixs makes that time visible, so you
-            can see a friendship growing before it slips away.
+            Every coffee, class and night out earns XP. Miss a week with your best friend and the streak breaks.
+            Your flat is watching the league.
           </p>
 
-          <div className="mx-scale" role="list" aria-label="Hours together and the friendship they build">
-            <div className="mx-scale__axis" aria-hidden="true" />
-            {scale.map((s) => (
-              <div
-                key={s.hours}
-                role="listitem"
-                className="mx-scale__mark"
-                style={{ left: `${(s.hours / HOURS_MAX) * 100}%` }}
-              >
-                <span className="mx-scale__hours">{s.label}</span>
-                <span className="mx-scale__tick" aria-hidden="true" />
-                <span className="mx-scale__name">{s.name}</span>
+          <div className="mx-showcase">
+            <article className="mx-panel mx-glass mx-panel--wide">
+              <div className="mx-panel__copy">
+                <h3 className="mx-h3">The map</h3>
+                <p className="mx-body">
+                  See which friends are out, where your circle hangs out, and which caf&eacute;s have a reward running
+                  right now. Hit <strong>Out now</strong> and the friends nearby get the message.
+                </p>
               </div>
-            ))}
-          </div>
+              <div className="mx-panel__visual">
+                <MapMock />
+                <span className="mx-pill mx-glass">Sam is out near Soho. Join?</span>
+              </div>
+            </article>
 
-          <p className="mx-small mx-source">
-            Estimates from{' '}
-            <a href="https://news.ku.edu/2018/03/06/study-reveals-number-hours-it-takes-make-friend" target="_blank" rel="noopener noreferrer">
-              Jeffrey Hall, University of Kansas, 2018
-            </a>
-            .
+            <article className="mx-panel mx-glass">
+              <h3 className="mx-h3">Streaks</h3>
+              <p className="mx-body">A streak with every friend you meet in person. Weeks in a row. Do not let it break.</p>
+              <div className="mx-big">
+                12<span>weeks with Sam</span>
+              </div>
+            </article>
+
+            <article className="mx-panel mx-glass">
+              <h3 className="mx-h3">Daily spark</h3>
+              <p className="mx-body">A new real-world challenge every morning. Bonus XP if you pull it off.</p>
+              <p className="mx-spark">Get coffee with someone you have not seen in two weeks.</p>
+            </article>
+
+            <article className="mx-panel mx-glass">
+              <h3 className="mx-h3">Leagues</h3>
+              <p className="mx-body">Your flat, your society, your uni. New table every Monday.</p>
+              <ol className="mx-league">
+                <li>
+                  <span>Flat 4B</span>
+                  <span>1st</span>
+                </li>
+                <li>
+                  <span>Climbing society</span>
+                  <span>2nd</span>
+                </li>
+                <li>
+                  <span>Your course</span>
+                  <span>3rd</span>
+                </li>
+              </ol>
+            </article>
+
+            <article className="mx-panel mx-glass">
+              <h3 className="mx-h3">Tap phones</h3>
+              <p className="mx-body">Met someone? Tap phones and you both keep the moment. Or log it yourself.</p>
+              <div className="mx-big">
+                5<span>seconds to log</span>
+              </div>
+            </article>
+
+            <article className="mx-panel mx-glass">
+              <h3 className="mx-h3">Badges</h3>
+              <p className="mx-body">Earned out there, shown off in here.</p>
+              <ul className="mx-badges">
+                <li>Founding member</li>
+                <li>First tap</li>
+                <li>Night owl</li>
+                <li>50 hours with one person</li>
+                <li>Met 10 new people in freshers</li>
+              </ul>
+            </article>
+
+            <article className="mx-panel mx-glass">
+              <h3 className="mx-h3">Your week, wrapped</h3>
+              <p className="mx-body">
+                A card every Sunday with your hours, your top people and your streaks. Built for your story. The big
+                one drops every December.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Uni vs uni */}
+      <section id="uni" className="mx-section mx-section--tight" aria-labelledby="uni-title">
+        <div className="mx-wrap mx-split">
+          <div>
+            <h2 id="uni-title" className="mx-h2">
+              Which London uni is the most social?
+            </h2>
+            <p className="mx-lead">
+              Season one ranks universities by hours spent together in person. The table is empty. The first uni to
+              fill it sets the bar.
+            </p>
+            <div className="mx-actions">
+              <button type="button" className="mx-btn mx-btn--solid" onClick={() => scrollToId('join')}>
+                Claim a spot for your uni
+              </button>
+            </div>
+          </div>
+          <ol className="mx-board mx-glass" aria-label="University league, season one, not started yet">
+            {unis.map((u) => (
+              <li key={u}>
+                <span className="mx-board__name">{u}</span>
+                <span className="mx-board__bar" aria-hidden="true" />
+                <span className="mx-board__hours">0 h</span>
+              </li>
+            ))}
+            <li className="mx-board__note">Season one opens soon</li>
+          </ol>
+        </div>
+      </section>
+
+      {/* Rewards */}
+      <section id="rewards" className="mx-section" aria-labelledby="rewards-title">
+        <div className="mx-wrap">
+          <h2 id="rewards-title" className="mx-h2">
+            Going out pays.
+          </h2>
+          <p className="mx-lead">Caf&eacute;s, clubs and events reward people who show up. Meet people, unlock perks.</p>
+          <div className="mx-tickets">
+            <div className="mx-ticket mx-glass">
+              <span className="mx-ticket__where">Campus caf&eacute;s</span>
+              <span className="mx-ticket__deal">Meet 7 different people, get a free coffee</span>
+            </div>
+            <div className="mx-ticket mx-glass">
+              <span className="mx-ticket__where">Club nights</span>
+              <span className="mx-ticket__deal">Come back 4 times, skip the queue</span>
+            </div>
+            <div className="mx-ticket mx-glass">
+              <span className="mx-ticket__where">Conferences</span>
+              <span className="mx-ticket__deal">Meet people from 3 different fields, climb the event board</span>
+            </div>
+          </div>
+          <p className="mx-small" style={{ marginTop: 24 }}>
+            Run a caf&eacute;, a night or an event?{' '}
+            <a href="mailto:shaw@maetrixs.com?subject=Maetrixs%20partner">Partner with Maetrixs</a>.
           </p>
         </div>
       </section>
@@ -129,103 +252,50 @@ const Index = () => (
         <hr className="mx-rule" />
       </div>
 
-      {/* How it works */}
-      <section id="how" className="mx-section" aria-labelledby="how-title">
+      {/* The science */}
+      <section id="hours" className="mx-section" aria-labelledby="hours-title">
         <div className="mx-wrap">
-          <h2 id="how-title" className="mx-h2">
-            Three steps. Ten seconds on your phone.
+          <h2 id="hours-title" className="mx-h2">
+            About 50 hours turns someone you met into a friend.
           </h2>
-          <ol className="mx-steps" style={{ listStyle: 'none', padding: 0 }}>
-            <li className="mx-step">
-              <span className="mx-step__n">1</span>
-              <h3 className="mx-h3">Spend time with someone</h3>
-              <p className="mx-body">Coffee after a seminar. Dinner with your flat. A long walk. Real time, in person.</p>
-            </li>
-            <li className="mx-step">
-              <span className="mx-step__n">2</span>
-              <h3 className="mx-h3">Log it, or tap phones</h3>
-              <p className="mx-body">
-                Who, how long, how it felt. If they have Maetrixs too, tap phones and you both keep the moment.
-              </p>
-            </li>
-            <li className="mx-step">
-              <span className="mx-step__n">3</span>
-              <h3 className="mx-h3">Go again</h3>
-              <p className="mx-body">
-                Your hours add up, person by person. Maetrixs shows who you have not seen in a while, and makes the
-                next plan one tap away.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      {/* Rings */}
-      <section id="rings" className="mx-section mx-section--tight" aria-labelledby="rings-title">
-        <div className="mx-wrap mx-split">
-          <div>
-            <h2 id="rings-title" className="mx-h2">
-              Three rings for your week.
-            </h2>
-            <p className="mx-lead">
-              Like the rings on a fitness watch, but for people. They reset every Monday, so one quiet week never
-              wipes out what you have built.
-            </p>
-          </div>
-          <ul className="mx-legend">
-            <li>
-              <MiniRing ring="new" fill={0.62} />
-              <div>
-                <h3 className="mx-h3">New</h3>
-                <p className="mx-body">You met someone new.</p>
-              </div>
-            </li>
-            <li>
-              <MiniRing ring="again" fill={0.84} />
-              <div>
-                <h3 className="mx-h3">Again</h3>
-                <p className="mx-body">You saw someone for the second time, or the tenth. This is the one that matters most.</p>
-              </div>
-            </li>
-            <li>
-              <MiniRing ring="deep" fill={0.48} />
-              <div>
-                <h3 className="mx-h3">Deep</h3>
-                <p className="mx-body">An hour or more together, one to one, phones down.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      {/* Principles */}
-      <section id="principles" className="mx-section" aria-labelledby="principles-title">
-        <div className="mx-wrap">
-          <h2 id="principles-title" className="mx-h2">
-            Built to be put down.
-          </h2>
-          <p className="mx-lead">The goal is more time with people, not more time in an app.</p>
-          <div className="mx-principles">
-            {principles.map((p) => (
-              <div className="mx-principle" key={p.title}>
-                <h3 className="mx-h3">{p.title}</h3>
-                <p className="mx-body">{p.body}</p>
+          <p className="mx-lead">
+            That is why Maetrixs counts time together, not followers. Watch every friendship level up.
+          </p>
+          <div className="mx-scale" role="list" aria-label="Hours together and the friendship they build">
+            <div className="mx-scale__axis" aria-hidden="true" />
+            {scale.map((s) => (
+              <div
+                key={s.hours}
+                role="listitem"
+                className="mx-scale__mark"
+                style={{ left: `${(s.hours / 220) * 100}%` }}
+              >
+                <span className="mx-scale__hours">{s.label}</span>
+                <span className="mx-scale__tick" aria-hidden="true" />
+                <span className="mx-scale__name">{s.name}</span>
               </div>
             ))}
           </div>
+          <p className="mx-small mx-source">
+            Estimates from{' '}
+            <a
+              href="https://news.ku.edu/2018/03/06/study-reveals-number-hours-it-takes-make-friend"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Jeffrey Hall, University of Kansas, 2018
+            </a>
+            .
+          </p>
         </div>
       </section>
 
-      {/* Who it is for */}
+      {/* Modes */}
       <section id="who" className="mx-section mx-section--tight" aria-labelledby="who-title">
         <div className="mx-wrap">
           <h2 id="who-title" className="mx-h2">
             Starting with students in London.
           </h2>
-          <p className="mx-lead">
-            First term is when the most friendships start, and when the most slip away. We are building with
-            students first, then widening out.
-          </p>
           <ul className="mx-modes">
             {modes.map((m) => (
               <li className="mx-mode" key={m.slug}>
