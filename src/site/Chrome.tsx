@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CONTACT_EMAIL, JOIN_MAILTO, modes } from './content';
 import { BackdropRings } from './Rings';
+import { Wordmark } from './Logo';
 
 /* HashRouter owns the URL hash, so in-page links scroll by id instead. */
 export const scrollToId = (id: string) => {
@@ -28,7 +29,7 @@ export const Nav = () => {
     <nav className="mx-nav" aria-label="Main">
       <div className="mx-nav__bar mx-glass">
         <Link to="/" className="mx-wordmark" onClick={() => onHome && window.scrollTo({ top: 0 })}>
-          Maetrixs
+          <Wordmark />
         </Link>
         <div className="mx-nav__links">
           <button type="button" className="mx-nav__link" onClick={() => go('how')}>
@@ -80,8 +81,8 @@ export const Footer = () => (
     <div className="mx-wrap">
       <div className="mx-footer__row">
         <div>
-          <Link to="/" className="mx-wordmark">
-            Maetrixs
+          <Link to="/" className="mx-wordmark" style={{ fontSize: 24 }}>
+            <Wordmark />
           </Link>
           <p className="mx-small" style={{ margin: '6px 0 0' }}>
             The social fitness tracker. Made in London.
