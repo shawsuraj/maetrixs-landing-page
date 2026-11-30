@@ -163,8 +163,8 @@ export const modes: Mode[] = [
         body: 'A nudge before a good working relationship goes quiet.',
       },
       {
-        title: 'Private by default',
-        body: 'Your circle is yours. Nothing is published about who you know.',
+        title: 'Your circle in one place',
+        body: 'Collaborators, mentors and supporters, with the time you spend with each.',
       },
     ],
   },

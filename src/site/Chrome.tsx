@@ -57,7 +57,7 @@ export const Join = () => (
           </h2>
           <p className="mx-body">
             We are building Maetrixs now and testing with students in London first. Email us and we will
-            write when there is something to try. No newsletter, no spam.
+            write when there is something to try.
           </p>
         </div>
         <div>

@@ -20,30 +20,22 @@ const week = [
 
 const principles = [
   {
-    title: 'Private by default',
-    body: 'Your log is yours. Nobody sees any of it unless you choose to share a moment.',
-  },
-  {
     title: 'Both people say yes',
-    body: 'A moment is shared only when both of you confirm it. Nobody is tracked without knowing.',
+    body: 'A moment is shared only when both of you confirm it.',
   },
   {
     title: 'Kind to people who are not on it',
     body: 'For someone without the app, you keep a first name and a note. No photos, no numbers, no location.',
   },
   {
-    title: 'No rankings',
-    body: 'Nobody is scored against anyone else. There is no leaderboard of friends.',
+    title: 'Friendly competition',
+    body: 'Leaderboards for your friends, your flat and your society, ranked by hours together and repeat meets, not by how many people you collect.',
   },
   {
-    title: 'No ads, no selling data',
-    body: 'What you log is never sold and never used to show you ads.',
+    title: 'Real life first',
+    body: 'Maetrixs is there to get you out with people. Log it, close it, go back to your people.',
   },
-  {
-    title: 'Two minutes a day, at most',
-    body: 'No feed and no endless scroll. Log it, close it, go back to your people.',
-  },
-];
+]
 
 const Index = () => (
   <div className="mx">
