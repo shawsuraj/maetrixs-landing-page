@@ -19,7 +19,7 @@ export interface Mode {
   points: { title: string; body: string }[];
 }
 
-export const CONTACT_EMAIL = 'founder@maetrixs.com';
+export const CONTACT_EMAIL = 'shaw@maetrixs.com';
 
 export const JOIN_MAILTO =
   `mailto:${CONTACT_EMAIL}` +
