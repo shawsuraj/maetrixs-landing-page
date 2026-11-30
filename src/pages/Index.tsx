@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { Footer, Join, Nav, scrollToId } from '@/site/Chrome';
 import { HorizonRings } from '@/site/Rings';
 import { modes } from '@/site/content';
+import { CircleSim, LiveMap } from '@/site/Interactive';
+import { Crowd, Night } from '@/site/Living';
 
 const streaks = [
   { name: 'Sam', weeks: 12, risk: false },
@@ -27,68 +29,6 @@ const scale = [
   { hours: 200, label: '200 h', name: 'Close friend' },
 ];
 
-/* A stylised neighbourhood, not a real map. Friends are dots, you pulse in the middle. */
-const MapMock = () => (
-  <svg viewBox="0 0 360 260" className="mx-map" aria-hidden="true" focusable="false">
-    <path d="M0 70 C 80 60, 140 110, 220 96 S 330 60, 360 80" className="mx-map__street" />
-    <path d="M0 180 C 90 170, 170 210, 260 190 S 340 160, 360 170" className="mx-map__street" />
-    <path d="M110 0 C 120 80, 90 160, 130 260" className="mx-map__street" />
-    <path d="M250 0 C 240 90, 280 170, 250 260" className="mx-map__street" />
-    <path d="M30 120 h70 v40 h-70z" className="mx-map__park" />
-    <circle cx="190" cy="140" r="46" className="mx-map__pulse" />
-    <circle cx="190" cy="140" r="9" className="mx-map__me" />
-    <circle cx="80" cy="60" r="6" className="mx-map__friend" />
-    <circle cx="300" cy="120" r="6" className="mx-map__friend" />
-    <circle cx="160" cy="220" r="6" className="mx-map__friend" />
-    <rect x="270" y="196" width="18" height="18" rx="5" className="mx-map__venue" />
-  </svg>
-);
-
-
-type Tier = 'new' | 'again' | 'deep';
-const people: { name: string; x: number; y: number; tier: Tier; live?: boolean }[] = [
-  { name: 'Sam', x: 128, y: 96, tier: 'deep', live: true },
-  { name: 'Priya', x: 278, y: 104, tier: 'deep' },
-  { name: 'Leo', x: 206, y: 46, tier: 'again' },
-  { name: 'Jonah', x: 300, y: 206, tier: 'again' },
-  { name: 'Amara', x: 104, y: 204, tier: 'again', live: true },
-  { name: 'Kai', x: 40, y: 128, tier: 'new' },
-  { name: 'Zoe', x: 360, y: 60, tier: 'new', live: true },
-  { name: 'Ana', x: 214, y: 262, tier: 'new' },
-];
-const edgeWidth: Record<Tier, number> = { deep: 8, again: 4.5, new: 1.75 };
-const nodeSize: Record<Tier, number> = { deep: 15, again: 12, new: 9 };
-
-/* An example circle. Colour is the relationship, line weight is hours together. */
-const Graph = () => (
-  <svg viewBox="0 0 400 300" className="mx-graph" role="img" aria-label="Example social graph: close friends in violet, regulars in blue, new people in rose, friends out now ringed in mint, a café in yellow">
-    {people.map((p) => (
-      <line key={p.name} x1={200} y1={152} x2={p.x} y2={p.y} className="mx-graph__edge" strokeWidth={edgeWidth[p.tier]} />
-    ))}
-    <line x1={128} y1={96} x2={278} y2={104} className="mx-graph__edge" strokeWidth={1.75} />
-    <line x1={300} y1={206} x2={352} y2={252} className="mx-graph__edge" strokeWidth={1.75} strokeDasharray="4 5" />
-    <line x1={214} y1={262} x2={352} y2={252} className="mx-graph__edge" strokeWidth={1.75} strokeDasharray="4 5" />
-    <rect x={340} y={240} width={24} height={24} rx={7} className="mx-graph__venue" />
-    <text x={352} y={282} textAnchor="middle" className="mx-graph__label">Caf&eacute;</text>
-    {people.map((p) => (
-      <g key={p.name}>
-        {p.live && <circle cx={p.x} cy={p.y} r={nodeSize[p.tier] + 6} className="mx-graph__live" />}
-        <circle cx={p.x} cy={p.y} r={nodeSize[p.tier]} className={`mx-graph__node mx-graph__node--${p.tier}`} />
-        <text x={p.x} y={p.y + nodeSize[p.tier] + (p.live ? 22 : 16)} textAnchor="middle" className="mx-graph__label">
-          {p.name}
-        </text>
-      </g>
-    ))}
-    <circle cx={200} cy={152} r={24} className="mx-graph__me" />
-    <text x={200} y={156} textAnchor="middle" className="mx-graph__me-label">You</text>
-  </svg>
-);
-
-const Dot = ({ fill, ring }: { fill?: string; ring?: string }) => (
-  <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false">
-    {ring ? <circle cx="11" cy="11" r="8" fill="none" stroke={ring} strokeWidth="3" /> : <circle cx="11" cy="11" r="8" fill={fill} />}
-  </svg>
-);
 
 const Index = () => (
   <div className="mx">
@@ -97,6 +37,7 @@ const Index = () => (
     <main>
       {/* Hero */}
       <header className="mx-hero">
+        <Crowd />
         <div className="mx-wrap" style={{ width: '100%' }}>
           <div className="mx-hero__copy">
             <h1 className="mx-display">Go out. Tap phones. Keep the streak.</h1>
@@ -174,11 +115,7 @@ const Index = () => (
                 </p>
               </div>
               <div className="mx-panel__visual">
-                <MapMock />
-                <span className="mx-pill mx-glass">
-                  <span className="mx-live" aria-hidden="true" />
-                  Sam is out near Soho. Join?
-                </span>
+                <LiveMap />
               </div>
             </article>
 
@@ -246,26 +183,20 @@ const Index = () => (
         </div>
       </section>
 
+      <Night />
+
       {/* Social graph */}
       <section id="circle" className="mx-section mx-section--tight" aria-labelledby="circle-title">
         <div className="mx-wrap">
+          <h2 id="circle-title" className="mx-h2">
+            Your circle, in colour.
+          </h2>
+          <p className="mx-lead">
+            Every friendship has a colour. Rose when you meet, blue when you keep coming back, violet when they are
+            your people. Play a term and watch it happen. Lines get thicker with every hour.
+          </p>
           <div className="mx-graph-wrap mx-glass">
-            <Graph />
-            <div>
-              <h2 id="circle-title" className="mx-h2">
-                Your circle, in colour.
-              </h2>
-              <p className="mx-lead">
-                Every friendship has a colour. Spend time together and it changes. Thicker lines mean more hours.
-              </p>
-              <ul className="mx-gkey">
-                <li><Dot fill="var(--mx-rose)" />New. Met in the last few weeks</li>
-                <li><Dot fill="var(--mx-again)" />Again. You keep coming back</li>
-                <li><Dot fill="var(--mx-violet)" />Deep. Your people</li>
-                <li><Dot ring="var(--mx-mint)" />Out right now</li>
-                <li><Dot fill="var(--mx-sun)" />A place with a reward</li>
-              </ul>
-            </div>
+            <CircleSim />
           </div>
         </div>
       </section>
